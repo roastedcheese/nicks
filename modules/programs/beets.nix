@@ -22,7 +22,7 @@ in {
   };
 
   config.home-manager.users.${config.opt.system.username} = mkIf cfg.enable {
-    home.packages = with pkgs.python311Packages; [
+    home.packages = with pkgs.python3Packages; [
       # discogs-client
       requests
     ];

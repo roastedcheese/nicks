@@ -19,9 +19,9 @@
   cfg = config.opt.services.gtk;
 in {
   options.opt.services.gtk = {
-    enable = mkEnableOption "gtk";
-    theme = mkGtk "rose-pine" pkgs.rose-pine-gtk-theme;
-    font = mkGtk "Inter Nerd Font Mono" pkgs.rose-pine-gtk-theme;
+    enable = mkEnableOption "gtk theming";
+    theme = mkGtk "Orchis-Dark" pkgs.orchis-theme;
+    font = mkGtk "Inter Nerd Font Mono" pkgs.orchis-theme;
     cursorTheme = mkGtk "BreezeX-RoséPine" null;
   };
 

@@ -15,6 +15,7 @@ in {
   options.opt.programs.git = {
     enable = mkEnableOption "the git version control software";
     user = {
+      signByDefault = mkEnableOption "wheter to sign commits by default";
       email = mkOption {
         type = types.str;
         default = "cheese@roastedcheese.org";
@@ -38,8 +39,7 @@ in {
       enable = true;
 
       signing = {
-        inherit (cfg.user) key;
-        signByDefault = true;
+        inherit (cfg.user) signByDefault key;
         format = "openpgp";
       };
 

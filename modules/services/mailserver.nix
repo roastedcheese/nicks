@@ -7,7 +7,7 @@
   inherit (lib) mkEnableOption mkOption types mkIf;
   cfg = config.opt.services.mailserver;
 in {
-  imports = [inputs.snm.nixosModule];
+  imports = [inputs.snm.nixosModules.default];
 
   options.opt.services.mailserver = {
     enable = mkEnableOption "Simple NixOS Mailserver";

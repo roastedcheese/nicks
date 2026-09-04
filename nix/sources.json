@@ -35,10 +35,10 @@
         "homepage": "",
         "owner": "arkenfox",
         "repo": "user.js",
-        "rev": "0f14e030b3a9391e761c03ce3c260730a78a4db6",
-        "sha256": "0z1fsli3m0pml2m3qlk1h2x3az2gihh2zhlvhx0fwrnf8f4f5w1c",
+        "rev": "450f476a803b7d968269ebcd79b69e1041e0f0be",
+        "sha256": "1vpa7q9b4cqpvnns7xiw7crhmp8bmrkskp3digr91znbr1xa9idp",
         "type": "tarball",
-        "url": "https://github.com/arkenfox/user.js/archive/0f14e030b3a9391e761c03ce3c260730a78a4db6.tar.gz",
+        "url": "https://github.com/arkenfox/user.js/archive/450f476a803b7d968269ebcd79b69e1041e0f0be.tar.gz",
         "url_template": "https://github.com/<owner>/<repo>/archive/<rev>.tar.gz"
     }
 }
