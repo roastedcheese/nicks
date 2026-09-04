@@ -27,7 +27,6 @@ in {
     ./nicotineplus.nix
     ./zathura.nix
     ./ssh.nix
-    ./yt-dlp.nix
     ./beets.nix
     ./via.nix
     ./obs.nix

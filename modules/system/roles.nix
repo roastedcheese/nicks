@@ -16,18 +16,19 @@
   mkTrue = l:
     lib.mkMerge (
       builtins.map (x: (attrsets.setAttrByPath (strings.splitString "." x) (mkDefault true))) l
-    ); # True...
-  g = s: "programs.${s}.enable"; # g
+    );
+  g = s: "opt.programs.${s}.enable";
 in {
   options.opt.system.roles = {
     headless = mkEnableOption "basic terminal-based software, ssh";
-    workstation = mkEnableOption "full suite of software for day-to-day desktop use";
+    workstation = mkEnableOption "bloated software for day-to-day desktop use";
     gaming = mkEnableOption "gameing";
+    laptop = mkEnableOption "laptop options";
   };
 
-  config.opt = lib.mkMerge [
+  config = lib.mkMerge [
     (mkIf cfg.headless (mkTrue [
-      "services.ssh.enable"
+      "opt.services.ssh.enable"
       (g "nh")
       (g "fish")
       (g "git")
@@ -37,14 +38,13 @@ in {
       (g "ssh")
     ]))
     (mkIf cfg.workstation (mkTrue [
-      "services.pipewire.enable"
-      "services.pipewire.noiseTorch"
-      "services.xdg.enable"
-      "services.gtk.enable"
-      "hardware.opengl.enable"
+      "opt.services.pipewire.enable"
+      "opt.services.pipewire.noiseTorch"
+      "opt.services.xdg.enable"
+      "opt.services.gtk.enable"
+      "opt.hardware.opengl.enable"
       (g "nh")
       (g "fish")
-      (g "yt-dlp")
       (g "beets")
       (g "ssh")
       (g "starship")
@@ -63,37 +63,42 @@ in {
       (g "obs")
     ]))
     (mkIf cfg.workstation {
-      system.fonts.packages = with pkgs.nerd-fonts; [
+      opt.system.fonts.packages = with pkgs.nerd-fonts; [
         hack
         fira-code
       ];
-      home.packages = builtins.attrValues {
+      opt.home.packages = builtins.attrValues {
         inherit
           (pkgs)
           feishin
           gimp
           calibre
           ffmpeg
-          sox
           weechat
           rnnoise-plugin
-          tenacity
           imv
-          copyq
           libnotify
-          keepassxc
           vorta
           borgbackup
           tor-browser
           libreoffice
-          go
           ;
       };
     })
+
     (mkIf cfg.gaming (mkTrue [
-      "programs.gaming.steam"
-      "programs.gaming.prism"
-      "programs.gaming.heroic"
+      "opt.programs.gaming.steam"
+      "opt.programs.gaming.prism"
+      "opt.programs.gaming.heroic"
     ]))
+
+    (mkIf cfg.laptop {
+      powerManagement.enable = true;
+      services.logind.settings.Login = {
+        HandleLidSwitch = "suspend";
+        HandleLidSwitchExternalPower = "suspend";
+        HandleLidSwitchDocked = "ignore";
+      };
+    })
   ];
 }

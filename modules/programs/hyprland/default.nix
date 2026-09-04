@@ -11,25 +11,19 @@
     mkOption
     types
     mkIf
+    getExe
     ;
   cfg = config.opt.programs.hyprland;
   inherit (config.home-manager.users.${config.opt.system.username}.xdg) configHome;
-  portalPackage =
-    inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.xdg-desktop-portal-hyprland;
-  package = inputs.hyprland.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (
-    _: prev: {
-      postPatch =
-        ''
-          # Is it really worth it? Probably not
-          rm assets/install/wall*.png
-          cp ${./wallpaper.png} assets/install/wall0.png
-        ''
-        + prev.postPatch;
-    }
-  );
+  portalPackage = pkgs.xdg-desktop-portal-hyprland;
+  package = pkgs.hyprland;
 in {
   options.opt.programs.hyprland = {
     enable = mkEnableOption "hyprland with greetd";
+    lockCmd = mkOption {
+      type = types.str;
+      default = "${getExe pkgs.swaylock} -fi ${./lock.png}";
+    };
     settings = {
       gapsIn = mkOption {
         type = types.int;
@@ -64,12 +58,8 @@ in {
       home.packages = builtins.attrValues {
         inherit
           (pkgs)
-          wofi
-          swaylock
-          swayidle
           glib
           wl-clipboard
-          rose-pine-gtk-theme
           jq
           pulsemixer
           ;
@@ -78,6 +68,7 @@ in {
 
       wayland.windowManager.hyprland = {
         enable = true;
+        configType = "hyprlang";
         inherit package;
         settings = {
           debug.disable_logs = false;
@@ -90,8 +81,14 @@ in {
           };
 
           exec-once = [
-            "swayidle -w timeout 300 'if ! pgrep -x swaylock; then swaylock -i ${./lock.png}; fi'"
-            "ags"
+            ''
+              ${getExe pkgs.swayidle} -w \
+                timeout 300 '${cfg.lockCmd}'\
+                timeout 360 'hyprctl dispatch dpms off'\
+                resume 'hyprctl dispatch dpms on'\
+                before-sleep '${cfg.lockCmd}'
+            ''
+            (getExe pkgs.waybar)
           ];
 
           general = {
@@ -164,7 +161,7 @@ in {
             "$mainMod, C, killactive,"
             "$mainMod SHIFT, E, exit,"
             "$mainMod, V, togglefloating,"
-            "$mainMod, R, exec, killall wofi || wofi --show drun"
+            "$mainMod, R, exec, killall wofi || ${getExe pkgs.wofi} --show drun"
             "$mainMod, Space, layoutmsg, togglesplit"
             "$mainMod, F, fullscreen"
             "$mainMod SHIFT, F, fullscreen, 1"
@@ -209,15 +206,10 @@ in {
             "$mainMod, right, workspace, e+1"
             "$mainMod, left, workspace, e-1"
 
-            # Media
-            ", XF86AudioPlay, exec, playerctl play-pause"
-            ", XF86AudioPrev, exec, playerctl previous"
-            ", XF86AudioNext, exec, playerctl next"
-
             # Misc
             '', Print, exec, grimblast --notify copysave screen ~/Pictures/Screenshots/$(date "+%d-%m-%y_%H:%M:%S").png''
             ''ctrl, Print, exec, grimblast --notify --freeze copysave area ~/Pictures/Screenshots/$(date "+%d-%m-%y_%H:%M").png''
-            "$mainMod SHIFT, P, exec, swaylock -i ${./lock.png}"
+            "$mainMod SHIFT, P, exec, ${cfg.lockCmd}"
             "$mainMod SHIFT, M, exec, pidof mpd || mpd; foot ncmpcpp "
             "$mainMod SHIFT, A, exec, foot pulsemixer"
             "$mainMod SHIFT, N, exec, foot nixos-rebuild switch --use-remote-sudo --flake /home/nick/nicks##myNixos --show-trace"
@@ -234,12 +226,17 @@ in {
           ];
 
           binde = [
+            ", XF86AudioPlay, exec, ${getExe pkgs.playerctl} play-pause"
+            ", XF86AudioPrev, exec, ${getExe pkgs.playerctl} previous"
+            ", XF86AudioNext, exec, ${getExe pkgs.playerctl} next"
             ", XF86AudioRaiseVolume, exec, pactl set-sink-volume @DEFAULT_SINK@ +2%"
             ", XF86AudioLowerVolume, exec, pactl set-sink-volume @DEFAULT_SINK@ -2%"
             " CTRL, XF86AudioRaiseVolume, exec, pactl set-source-volume @DEFAULT_SOURCE@ +2%"
             " CTRL, XF86AudioLowerVolume, exec, pactl set-source-volume @DEFAULT_SOURCE@ -2%"
             ", XF86AudioMute, exec, pactl set-sink-mute @DEFAULT_SINK@ toggle"
             " CTRL, XF86AudioMute, exec, pactl set-source-mute @DEFAULT_SOURCE@ toggle"
+            ", XF86MonBrightnessDown, exec, ${getExe pkgs.brightnessctl} set 2%-"
+            ", XF86MonBrightnessUp, exec, ${getExe pkgs.brightnessctl} set +2%"
           ];
         };
       };
