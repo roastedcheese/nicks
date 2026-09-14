@@ -20,7 +20,10 @@
   package = pkgs.hyprland;
   monitors = builtins.attrValues (
     builtins.mapAttrs (
-      _: v: "${builtins.toString v.width}x${builtins.toString v.height}@${builtins.toString v.refreshRate},auto,${builtins.toString v.scale}"
+      _: v: {
+        mode = "${builtins.toString v.width}x${builtins.toString v.height}@${builtins.toString v.refreshRate}";
+        inherit (v) scale;
+      }
     )
     config.opt.hardware.displays
   );
@@ -82,11 +85,7 @@ in {
         configType = "lua";
         inherit package;
         extraConfig = ''
-          local idleCmd = "${getExe pkgs.swayidle} -w \
-                          timeout 300 '${cfg.lockCmd}'\
-                          timeout 360 'hyprctl dispatch dpms off'\
-                          resume 'hyprctl dispatch dpms on'\
-                          before-sleep '${cfg.lockCmd}'"
+          local idleCmd = "${getExe pkgs.swayidle} -w timeout 300 '${cfg.lockCmd}' timeout 360 'hyprctl dispatch dpms off' resume 'hyprctl dispatch dpms on' before-sleep '${cfg.lockCmd}'"
           local barCmd = "${getExe pkgs.waybar}"
           local lockCmd = "${cfg.lockCmd}"
           local term = "${getExe pkgs.foot}"
@@ -101,9 +100,9 @@ in {
           ${builtins.toString (builtins.map (m: ''
               hl.monitor({
                 output = "",
-                mode = "${m}",
+                mode = "${m.mode}",
                 position = "auto",
-                scale = "auto",
+                scale = "${builtins.toString m.scale}",
               })
             '')
             monitors)}
