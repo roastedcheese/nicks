@@ -94,6 +94,7 @@ in {
 
     (mkIf cfg.laptop {
       powerManagement.enable = true;
+      opt.hardware.bluetooth.enable = true;
       services.logind.settings.Login = {
         HandleLidSwitch = "suspend";
         HandleLidSwitchExternalPower = "suspend";
