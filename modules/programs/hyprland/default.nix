@@ -85,9 +85,9 @@ in {
         configType = "lua";
         inherit package;
         extraConfig = ''
-          local idleCmd = "${getExe pkgs.swayidle} -w timeout 300 '${cfg.lockCmd}' timeout 360 'hyprctl dispatch dpms off' resume 'hyprctl dispatch dpms on' before-sleep '${cfg.lockCmd}'"
-          local barCmd = "${getExe pkgs.waybar}"
-          local lockCmd = "${cfg.lockCmd}"
+          idleCmd = "${getExe pkgs.swayidle} -w timeout 300 '${cfg.lockCmd}' timeout 360 'hyprctl dispatch dpms off' resume 'hyprctl dispatch dpms on' before-sleep '${cfg.lockCmd}'"
+          barCmd = "${getExe pkgs.waybar}"
+          lockCmd = "${cfg.lockCmd}"
           local term = "${getExe pkgs.foot}"
           local wofi = "${getExe pkgs.wofi}"
           local playerctl = "${getExe pkgs.playerctl}"
@@ -276,7 +276,7 @@ in {
             "CTRL + XF86AudioMute",
             hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle")
           )
-          hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(brightnessctl .. " set 2%-)"))
+          hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(brightnessctl .. " set 2%-"))
           hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(brightnessctl .. " set +2%"))
 
           -- Default curves and animations, see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Animations/
