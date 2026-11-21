@@ -13,6 +13,7 @@
     mkIf
     types
     mkOption
+    getExe'
     ;
 in {
   imports = [inputs.nvf.nixosModules.default];
@@ -52,6 +53,11 @@ in {
             number = true;
             undofile = true;
             termguicolors = true;
+          };
+
+          filetype = {
+            extension."dfy" = "dfy";
+            extension."qmljs" = "qmljs";
           };
 
           globals.mapleader = " ";
@@ -135,6 +141,7 @@ in {
             clang.enable = true;
             python.enable = true;
             markdown.enable = true;
+            typescript.enable = true;
           };
 
           treesitter = {
@@ -162,6 +169,19 @@ in {
                   "qmljs"
                 ];
                 cmd = ["qmlls"];
+              };
+              "dafny" = {
+                filetypes = ["dfy"];
+                cmd = [
+                  (getExe' pkgs.dafny "dafny")
+                  "server"
+                  # "--verify-on:Change"
+                  # "--verification-time-limit:20"
+                  # "--cache-verification=0"
+                  # "--cores:7"
+                  # "--notify-ghostness:true"
+                  # "--notify-line-verification-status:true"
+                ];
               };
             };
             formatOnSave = true;
@@ -248,6 +268,7 @@ in {
 
           filetree.nvimTree = {
             enable = true;
+            openOnSetup = false;
             mappings = {
               findFile = null;
               focus = null;
