@@ -132,7 +132,6 @@ in {
             enableDAP = true;
             enableExtraDiagnostics = true;
             go.enable = true;
-            java.enable = true;
             lua.enable = true;
             nix = {
               enable = true;

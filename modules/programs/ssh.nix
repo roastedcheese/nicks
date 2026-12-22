@@ -18,7 +18,7 @@ in {
       enableDefaultConfig = false;
       matchBlocks = {
         "*" = {
-          identityFile = "${home.home.homeDirectory}/.ssh/main";
+          identityFile = "${home.home.homeDirectory}/.ssh/temp";
           serverAliveInterval = 120;
         };
         github = {
