@@ -15,7 +15,6 @@ in {
       settings = {
         PermitRootLogin = "no";
         PasswordAuthentication = false;
-        AuthenticationMethods = "publickey";
         LogLevel = "VERBOSE";
       };
     };

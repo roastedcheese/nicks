@@ -135,6 +135,10 @@ in {
               force_default_wallpaper = 0,
             },
 
+            xwayland = {
+              force_zero_scaling = true,
+            },
+
             input = {
               kb_layout = "graphite, us, it",
               follow_mouse = 1,
